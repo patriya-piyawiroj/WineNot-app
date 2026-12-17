@@ -1,0 +1,68 @@
+{
+  "expo": {
+    "name": "WineNot",
+    "slug": "winenot",
+    "version": "0.4.0",
+    "orientation": "landscape",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "requireFullScreen": true,
+      "bundleIdentifier": "com.winenot.kiosk",
+      "infoPlist": {
+        "UIViewControllerBasedStatusBarAppearance": true,
+        "UISupportedInterfaceOrientations~ipad": [
+          "UIInterfaceOrientationLandscapeLeft",
+          "UIInterfaceOrientationLandscapeRight"
+        ]
+      },
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "icon": "./assets/icon-peach-rose-swirl.png"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0A0908"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.winenot.kiosk"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-screen-orientation",
+        {
+          "initialOrientation": "LANDSCAPE"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0A0908",
+          "image": "./assets/icon.png",
+          "imageWidth": 140
+        }
+      ]
+    ],
+    "scheme": "winenot",
+    "backgroundColor": "#0A0908",
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "d786fe90-4fa2-4c33-acc9-146b952d8961"
+      }
+    },
+    "owner": "imnotateapots-team"
+  }
+}

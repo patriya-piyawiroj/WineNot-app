@@ -1,0 +1,286 @@
+import type { Category } from './preferences';
+
+/** Illustrative 0–100 tasting scores for the sample bottles. Not lab measurements. */
+export const palateAxes = [
+  'acidity',
+  'sweetness',
+  'tannin',
+  'body',
+  'fruit',
+  'oak',
+  'finish',
+  'intensity',
+] as const;
+export const spiderAxes = ['acidity', 'sweetness', 'tannin', 'body', 'fruit'] as const;
+/** Numeric sliders. Separate from the spider, and not the note icons (oak is a note). */
+export const scaleAxes = ['finish', 'intensity'] as const;
+export type PalateKey = (typeof palateAxes)[number];
+export type Palate = Record<PalateKey, number>;
+
+/** Qualitative marks. A precise 0–100 score would overstate these. */
+export const levelAxes = ['complexity', 'minerality', 'freshness', 'bitterness'] as const;
+export type LevelKey = (typeof levelAxes)[number];
+export type Level = 'low' | 'medium' | 'high';
+
+export const tastingNotes = [
+  'red-fruit',
+  'dark-fruit',
+  'citrus',
+  'stone-fruit',
+  'floral',
+  'spice',
+  'oak',
+  'vanilla',
+  'cedar',
+  'earth',
+  'mineral',
+  'honey',
+  'melon',
+  'saline',
+  'brioche',
+  'bubbles',
+] as const;
+export type TastingNote = (typeof tastingNotes)[number];
+
+export type WineProfile = Record<Category, string[]> & {
+  character: string;
+  pairing: string;
+  twist: string;
+  persona: string;
+  moment: string;
+  palate: Palate;
+  notes: TastingNote[];
+  levels: Record<LevelKey, Level>;
+};
+
+// Editorial sample associations, not a trained model, customer evidence or verified tasting data.
+// Recipients such as Mom and Dad deliberately do not imply a taste profile.
+export const wineProfiles: Record<string, WineProfile> = {
+  soleil: {
+    taste: ['dry', 'tannins', 'full', 'fruity', 'earthy', 'oaky', 'spicy', 'silky'],
+    mood: ['relaxed', 'familiar', 'romantic', 'reflective', 'cozy', 'confident'],
+    occasion: ['anniversary', 'date-night', 'dinner-party', 'winter', 'holiday', 'housewarming'],
+    food: ['pasta', 'steak', 'pizza', 'cheese', 'bbq', 'mushroom'],
+    gift: [
+      'enthusiast',
+      'foodie',
+      'classic',
+      'dry-palate',
+      'rich-taste',
+      'night-owl',
+      'homebody',
+      'romantic',
+      'spice-fan',
+    ],
+    palate: { acidity: 58, sweetness: 12, tannin: 76, body: 82, fruit: 70, oak: 48, finish: 80, intensity: 74 },
+    notes: ['red-fruit', 'spice', 'oak', 'earth', 'dark-fruit'],
+    levels: { complexity: 'high', minerality: 'low', freshness: 'medium', bitterness: 'low' },
+    character: 'ripe cherry, warming spice and a fuller, structured finish',
+    pairing: 'Its fuller body and savoury spice stand up to richer food.',
+    twist:
+      'Familiar red-fruit warmth, with a peppery edge. More structured than a soft, easy rosé.',
+    persona: 'For someone who likes a familiar red but wants a little more depth and spice.',
+    moment: 'ripe fruit and warming spice give this pick a slow-dinner, candlelit feel.',
+  },
+  mare: {
+    taste: ['dry', 'acidic', 'low-tannins', 'light', 'citrusy', 'mineral'],
+    mood: ['adventurous', 'curious', 'relaxed', 'reflective', 'spontaneous'],
+    occasion: ['summer', 'spring', 'dinner-party', 'just-because', 'housewarming'],
+    food: ['seafood', 'sushi', 'chicken', 'salad', 'vegetables', 'pasta'],
+    gift: ['enthusiast', 'foodie', 'explorer', 'dry-palate', 'minimalist', 'easygoing'],
+    palate: { acidity: 86, sweetness: 8, tannin: 5, body: 32, fruit: 44, oak: 4, finish: 62, intensity: 58 },
+    notes: ['citrus', 'mineral', 'saline', 'floral', 'stone-fruit'],
+    levels: { complexity: 'medium', minerality: 'high', freshness: 'high', bitterness: 'low' },
+    character: 'bright citrus, a coastal mineral note and a crisp, light finish',
+    pairing: 'Its citrus-led freshness echoes lighter dishes without overpowering them.',
+    twist:
+      'The adventurous detour: a coastal Vermentino with a mineral edge, rather than familiar ripe fruit.',
+    persona: 'For a curious drinker who enjoys crisp whites and discovering a less familiar grape.',
+    moment: 'crisp citrus and a coastal character suggest an open-air, unhurried kind of moment.',
+  },
+  flora: {
+    taste: ['dry', 'soft-acidity', 'low-tannins', 'light', 'fruity', 'floral', 'silky'],
+    mood: ['romantic', 'relaxed', 'familiar', 'playful', 'cozy', 'spontaneous'],
+    occasion: [
+      'anniversary',
+      'date-night',
+      'summer',
+      'spring',
+      'brunch',
+      'birthday',
+      'just-because',
+    ],
+    food: ['asian-spicy', 'chicken', 'salad', 'vegetables', 'pizza', 'cheese', 'sushi'],
+    gift: ['beginner', 'foodie', 'easygoing', 'a-romantic', 'fruit-first', 'sweet-tooth', 'homebody'],
+    palate: { acidity: 38, sweetness: 18, tannin: 8, body: 28, fruit: 64, oak: 6, finish: 36, intensity: 46 },
+    notes: ['red-fruit', 'stone-fruit', 'floral', 'citrus', 'saline'],
+    levels: { complexity: 'low', minerality: 'low', freshness: 'medium', bitterness: 'low' },
+    character: 'delicate strawberry, peach and a soft, light-bodied finish',
+    pairing: 'Gentle fruit and low tannins keep the pairing light and easygoing.',
+    twist:
+      'Fruit-forward does not mean sweet here. This is a dry, delicate rosé with very little tannin.',
+    persona: 'For someone who enjoys gentle fruit and an easy introduction to dry wines.',
+    moment: 'delicate fruit and a softer finish suit the easygoing atmosphere you have in mind.',
+  },
+  festa: {
+    taste: ['off-dry', 'acidic', 'low-tannins', 'light', 'fruity', 'floral', 'bubbly'],
+    mood: ['excited', 'celebratory', 'playful', 'adventurous', 'confident', 'spontaneous'],
+    occasion: [
+      'birthday',
+      'promotion',
+      'wedding',
+      'new-year',
+      'anniversary',
+      'brunch',
+      'holiday',
+      'housewarming',
+    ],
+    food: ['cheese', 'asian-spicy', 'chicken', 'seafood', 'dessert'],
+    gift: [
+      'celebrating',
+      'beginner',
+      'sweet-tooth',
+      'bubble-lover',
+      'easygoing',
+      'fruit-first',
+      'host-spirit',
+    ],
+    palate: { acidity: 74, sweetness: 42, tannin: 4, body: 26, fruit: 78, oak: 2, finish: 50, intensity: 70 },
+    notes: ['stone-fruit', 'floral', 'bubbles', 'citrus', 'honey'],
+    levels: { complexity: 'low', minerality: 'low', freshness: 'high', bitterness: 'low' },
+    character: 'fresh pear, white flowers and lively, lightly off-dry bubbles',
+    pairing: 'Fresh bubbles and a hint of sweetness offer a lively contrast to these flavours.',
+    twist:
+      'A livelier direction: bubbles and a touch of sweetness. It is off-dry, not a rich dessert wine.',
+    persona: 'For someone who likes fresh fruit and wants a bottle that feels like an occasion.',
+    moment: 'fresh bubbles and floral notes bring a celebratory character to the table.',
+  },
+  cendre: {
+    taste: ['dry', 'tannins', 'full', 'oaky', 'earthy', 'spicy'],
+    mood: ['confident', 'reflective', 'cozy'],
+    occasion: ['winter', 'dinner-party', 'holiday'],
+    food: ['steak', 'cheese', 'bbq'],
+    gift: [
+      'enthusiast',
+      'classic',
+      'dry-palate',
+      'rich-taste',
+      'night-owl',
+      'homebody',
+      'spice-fan',
+    ],
+    palate: { acidity: 52, sweetness: 8, tannin: 88, body: 90, fruit: 55, oak: 72, finish: 84, intensity: 82 },
+    notes: ['dark-fruit', 'cedar', 'vanilla', 'oak', 'spice'],
+    levels: { complexity: 'high', minerality: 'medium', freshness: 'low', bitterness: 'medium' },
+    character: 'dark plum, cedar and a firm, tannic finish',
+    pairing: 'Firm tannins and cedar need rich, savoury food to soften them.',
+    twist: 'A darker, oakier red. More cedar and structure than bright, juicy fruit.',
+    persona: 'For a wine lover who wants a serious red with time still ahead of it.',
+    moment: 'cedar and dark fruit suit a long winter table more than a bright afternoon.',
+  },
+  brume: {
+    taste: ['dry', 'light', 'fruity', 'earthy', 'silky', 'floral'],
+    mood: ['romantic', 'reflective', 'relaxed'],
+    occasion: ['date-night', 'anniversary', 'spring'],
+    food: ['mushroom', 'chicken', 'cheese'],
+    gift: ['foodie', 'a-romantic', 'minimalist', 'homebody', 'dry-palate'],
+    palate: { acidity: 70, sweetness: 10, tannin: 34, body: 40, fruit: 62, oak: 22, finish: 66, intensity: 54 },
+    notes: ['red-fruit', 'earth', 'floral', 'spice', 'mineral'],
+    levels: { complexity: 'high', minerality: 'medium', freshness: 'medium', bitterness: 'low' },
+    character: 'red cherry, forest floor and a silky, lighter finish',
+    pairing: 'Light body and savoury earth sit easily beside mushrooms and poultry.',
+    twist: 'A lighter red. More perfume and silk than power or heavy oak.',
+    persona: 'For someone who likes red fruit but prefers a bottle that stays light.',
+    moment: 'cherry and a quiet earthiness fit a slow, intimate evening.',
+  },
+  lumen: {
+    taste: ['dry', 'acidic', 'fruity', 'mineral', 'citrusy'],
+    mood: ['curious', 'relaxed', 'reflective'],
+    occasion: ['summer', 'just-because', 'dinner-party'],
+    food: ['chicken', 'cheese', 'salad'],
+    gift: ['enthusiast', 'explorer', 'dry-palate', 'classic'],
+    palate: { acidity: 80, sweetness: 14, tannin: 4, body: 40, fruit: 58, oak: 8, finish: 60, intensity: 60 },
+    notes: ['stone-fruit', 'honey', 'mineral', 'citrus', 'floral'],
+    levels: { complexity: 'medium', minerality: 'high', freshness: 'high', bitterness: 'low' },
+    character: 'quince, honeyed apple and a clean mineral line',
+    pairing: 'Apple-like fruit and acidity keep richer bites from feeling heavy.',
+    twist: 'Dry, not sweet, even when the fruit smells like honey.',
+    persona: 'For a curious drinker who wants a white with more depth than simple citrus.',
+    moment: 'ripe apple and a mineral line feel unhurried, whether the table is formal or not.',
+  },
+  sera: {
+    taste: ['dry', 'soft-acidity', 'light', 'fruity', 'floral'],
+    mood: ['playful', 'relaxed', 'familiar'],
+    occasion: ['brunch', 'spring', 'just-because'],
+    food: ['salad', 'vegetables', 'seafood'],
+    gift: ['beginner', 'easygoing', 'fruit-first', 'sweet-tooth', 'homebody'],
+    palate: { acidity: 42, sweetness: 16, tannin: 3, body: 30, fruit: 66, oak: 4, finish: 40, intensity: 40 },
+    notes: ['stone-fruit', 'floral', 'citrus', 'honey', 'melon'],
+    levels: { complexity: 'low', minerality: 'low', freshness: 'medium', bitterness: 'low' },
+    character: 'white peach, almond blossom and a soft, easy finish',
+    pairing: 'Gentle peach and low bitterness leave light dishes in the foreground.',
+    twist: 'An easy white. More blossom than bite, and no oak to hide behind.',
+    persona: 'For someone new to white wine who wants something soft and aromatic.',
+    moment: 'peach and blossom feel right for a late morning or an easy spring table.',
+  },
+  aube: {
+    taste: ['dry', 'acidic', 'light', 'fruity', 'mineral', 'citrusy'],
+    mood: ['spontaneous', 'playful', 'adventurous'],
+    occasion: ['summer', 'brunch', 'just-because'],
+    food: ['seafood', 'salad', 'chicken'],
+    gift: ['foodie', 'explorer', 'dry-palate', 'easygoing', 'minimalist'],
+    palate: { acidity: 72, sweetness: 10, tannin: 6, body: 30, fruit: 60, oak: 3, finish: 48, intensity: 56 },
+    notes: ['melon', 'saline', 'citrus', 'red-fruit', 'floral'],
+    levels: { complexity: 'low', minerality: 'medium', freshness: 'high', bitterness: 'low' },
+    character: 'watermelon, a saline snap and a bright, dry finish',
+    pairing: 'Saline freshness and light fruit keep seafood tasting clean.',
+    twist: 'A sharper rosé. More salt and citrus than soft strawberry.',
+    persona: 'For a food-minded drinker who wants rosé with a coastal edge.',
+    moment: 'watermelon and salt feel like a warm evening that started early.',
+  },
+  petalo: {
+    taste: ['dry', 'soft-acidity', 'low-tannins', 'fruity', 'floral', 'silky'],
+    mood: ['romantic', 'relaxed', 'cozy'],
+    occasion: ['date-night', 'spring', 'anniversary'],
+    food: ['sushi', 'cheese', 'vegetables'],
+    gift: ['beginner', 'a-romantic', 'easygoing', 'fruit-first', 'sweet-tooth', 'homebody'],
+    palate: { acidity: 40, sweetness: 20, tannin: 6, body: 26, fruit: 68, oak: 4, finish: 38, intensity: 44 },
+    notes: ['red-fruit', 'floral', 'stone-fruit', 'citrus', 'honey'],
+    levels: { complexity: 'low', minerality: 'low', freshness: 'medium', bitterness: 'low' },
+    character: 'white raspberry, pale copper fruit and a silky close',
+    pairing: 'Soft fruit and almost no tannin leave delicate food undisturbed.',
+    twist: 'Floral and silky, with very little grip. Dry, despite the ripe perfume.',
+    persona: 'For someone who wants a gentle rosé that feels more like a quiet evening.',
+    moment: 'raspberry and flowers suit a small table more than a loud one.',
+  },
+  velo: {
+    taste: ['dry', 'acidic', 'bubbly', 'citrusy', 'mineral'],
+    mood: ['confident', 'celebratory', 'reflective'],
+    occasion: ['anniversary', 'wedding', 'new-year'],
+    food: ['seafood', 'cheese'],
+    gift: ['enthusiast', 'classic', 'bubble-lover', 'dry-palate', 'night-owl', 'minimalist'],
+    palate: { acidity: 84, sweetness: 8, tannin: 4, body: 34, fruit: 40, oak: 18, finish: 78, intensity: 64 },
+    notes: ['brioche', 'citrus', 'bubbles', 'mineral', 'oak'],
+    levels: { complexity: 'high', minerality: 'high', freshness: 'medium', bitterness: 'low' },
+    character: 'brioche, lemon zest and a fine, persistent bead',
+    pairing: 'Toasted notes and bright acidity meet both shellfish and salty cheese.',
+    twist: 'A drier, more serious sparkling. More brioche and length than easy fruit.',
+    persona: 'For a wine lover who wants bubbles with the calm of a long finish.',
+    moment: 'lemon zest and toasted bread mark a celebration that does not need to be loud.',
+  },
+  brio: {
+    taste: ['dry', 'fruity', 'bubbly', 'low-tannins', 'spicy'],
+    mood: ['playful', 'excited', 'spontaneous'],
+    occasion: ['birthday', 'dinner-party', 'just-because'],
+    food: ['pizza', 'cheese', 'bbq'],
+    gift: ['celebrating', 'bubble-lover', 'fruit-first', 'easygoing', 'host-spirit'],
+    palate: { acidity: 64, sweetness: 18, tannin: 22, body: 36, fruit: 74, oak: 6, finish: 44, intensity: 68 },
+    notes: ['dark-fruit', 'spice', 'bubbles', 'red-fruit', 'earth'],
+    levels: { complexity: 'low', minerality: 'low', freshness: 'medium', bitterness: 'medium' },
+    character: 'dark cherry, a light bitter edge and a froth of bubbles',
+    pairing: 'Juicy cherry and a little bitterness stand up to pizza and grilled food.',
+    twist: 'Bubbles in a darker colour. More cherry and bite than pale, floral fizz.',
+    persona: 'For someone celebrating who would rather have something playful than formal.',
+    moment: 'cherry and a quick froth turn an ordinary table into a small party.',
+  },
+};
